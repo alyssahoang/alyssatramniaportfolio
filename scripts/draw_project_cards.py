@@ -3,7 +3,7 @@ import math, random, subprocess, sys
 from pathlib import Path
 
 SP = Path(__file__).parent
-OUT = Path(r"C:\(Local) Projects\web-portfolio\public\projects")
+OUT = Path(__file__).resolve().parent.parent / "public" / "projects"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 BG, CHIP, BLUE, LIGHT, ORANGE = "#111827", "#1F2937", "#3B82F6", "#93C5FD", "#F27D0D"
