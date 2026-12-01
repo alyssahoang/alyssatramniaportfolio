@@ -330,7 +330,7 @@ export const PROJECTS: IProject[] = [
 		url: "https://github.com/alyssahoang/MKT-Budget-Allocation",
 		tech: ["python", "Pandas", "numpy"],
 		fullDescription: "300,000 campaign sends across SMS and email, three coupon values and four age bands, with the furthest funnel step each send reached. I measured ROI per channel × coupon × audience cell and split next quarter's $60K where the return actually was. SMS to 18–30 with the $2 coupon is the best cell at ROI 0.66; the 60+ audience loses money in every combination and gets nothing; bigger coupons do not buy proportionally more conversions.",
-		impact: ["Best cell: SMS, 18–30, $2 coupon, ROI 0.66", "60+ audience negative ROI everywhere", "$60K split: SMS 59%, email 41%, est. $24K profit vs $2K for an even split"],
+		impact: ["Best cell: SMS, 18–30, $2 coupon, ROI 0.66", "60+ audience negative ROI everywhere", "Profit per marketing dollar: $1.13 actual split, $1.55 proposed (held-out data)"],
 	},
 	{
 		name: "Weather Shocks & Online Demand – Does heavy rain stop people shopping?",
