@@ -299,18 +299,6 @@ export const PROJECTS: IProject[] = [
 		featured: true,
 	},
 	{
-		name: "IMDB Top 1000 – What makes a movie successful?",
-		categories: [ProjectTypes.MARKETS],
-		image: "/projects/imdb.png",
-		description: "I mined the IMDB Top 1000 with association rules to find the cast pairings and success-tier combinations that keep showing up in films people love, and benchmarked Apriori against PCY hashing.",
-		gradient: ["#431407", "#f97316"],
-		url: "https://github.com/alyssahoang/market-basket-analysis-apriori-pcy-pms",
-		tech: ["python", "Pandas", "numpy"],
-		fullDescription: "I treated each film as a shopping basket of its lead actors plus gross, rating, votes, runtime and metascore tiers, then mined frequent itemsets with Apriori, PCY and PCY-Multistage implemented from scratch. At low support the hashing methods are three orders of magnitude faster than Apriori. After significance and redundancy filtering the rules are readable: Tom Hanks in the cast means a high-grossing film 14 times out of 14, and well-reviewed hits are also the most voted.",
-		impact: ["Apriori vs PCY vs PMS, 1,000x faster at low support", "Rules survive Fisher test + redundancy pruning", "IMDB Top 1000"],
-		featured: true,
-	},
-	{
 		name: "Insurance Risk Scoring – Which approvals can we trust?",
 		categories: [ProjectTypes.RISK],
 		image: "/projects/insurance.png",
