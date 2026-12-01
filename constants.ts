@@ -322,17 +322,6 @@ export const PROJECTS: IProject[] = [
 		impact: ["Recall 0.96, F1 0.97 on a clean holdout", "Tenure and complaints are the early signals", "Fixed a train/test leakage in the original"],
 	},
 	{
-		name: "Customer Value Segmentation – Which customers deserve the next campaign?",
-		categories: [ProjectTypes.CUSTOMER],
-		image: "/projects/rfm.png",
-		description: "RFM segmentation that sorts a customer base by recency, frequency and value, so marketing effort lands where it actually pays back.",
-		gradient: ["#4a044e", "#d946ef"],
-		url: "https://github.com/alyssahoang/RFM-Analysis",
-		tech: ["python", "Pandas"],
-		fullDescription: "4,338 customers of a UK online gift retailer scored on recency, frequency and monetary value and grouped into nine segments. A quarter of the base, the Champions, generate two-thirds of revenue; 15% are already lost and worth almost nothing. The most urgent list is the smallest: 63 former heavy buyers, £2,800 each, silent for five months. The original notebook scored frequency and monetary backwards, so I rebuilt the scoring in a standalone script.",
-		impact: ["Champions: 26% of customers, 66% of revenue", "63 high-value customers to win back now", "Second purchase is the conversion that matters"],
-	},
-	{
 		name: "Marketing Budget Allocation – Where should the next dollar go?",
 		categories: [ProjectTypes.CUSTOMER],
 		image: "/projects/budget.png",
@@ -341,7 +330,7 @@ export const PROJECTS: IProject[] = [
 		url: "https://github.com/alyssahoang/MKT-Budget-Allocation",
 		tech: ["python", "Pandas", "numpy"],
 		fullDescription: "300,000 campaign sends across SMS and email, three coupon values and four age bands, with the furthest funnel step each send reached. I measured ROI per channel × coupon × audience cell and split next quarter's $60K where the return actually was. SMS to 18–30 with the $2 coupon is the best cell at ROI 0.66; the 60+ audience loses money in every combination and gets nothing; bigger coupons do not buy proportionally more conversions.",
-		impact: ["Best cell: SMS, 18–30, $2 coupon, ROI 0.66", "60+ audience negative ROI everywhere", "$60K split: SMS 62%, email 38%"],
+		impact: ["Best cell: SMS, 18–30, $2 coupon, ROI 0.66", "60+ audience negative ROI everywhere", "$60K split: SMS 59%, email 41%, est. $24K profit vs $2K for an even split"],
 	},
 	{
 		name: "Weather Shocks & Online Demand – Does heavy rain stop people shopping?",
