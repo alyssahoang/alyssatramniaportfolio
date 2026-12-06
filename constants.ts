@@ -255,11 +255,25 @@ export const ProjectTypes = {
 	OPS: "Retail & Operations",
 	MARKETS: "Markets & Media",
 	BI: "BI & Dashboards",
+	PIPELINE: "Data Pipeline",
 	HEALTH: "Health",
 	WEBAPP: "Web App",
 }
 
 export const PROJECTS: IProject[] = [
+	{
+		name: "Marketing Channel Intelligence – End-to-End Analytics & AI Solution",
+		categories: [ProjectTypes.PIPELINE, ProjectTypes.BI],
+		image: "/projects/marketing-channels.png",
+		description: "Transforming fragmented marketing and sales data into actionable intelligence through a Microsoft Fabric pipeline, multi-touch attribution, investment scenario modelling and AI-powered decision support.",
+		gradient: ["#172554", "#1d4ed8"],
+		url: "https://github.com/alyssahoang/marketing-channel-intelligence",
+		embedUrl: "https://app.fabric.microsoft.com/view?r=eyJrIjoiN2Y3ZDY2ZjEtZmM3MS00NGYzLTkwOGUtOTZiYjJjNGZiNmM0IiwidCI6IjYwNGJiNDE0LTgyYmItNDk5ZS1iMWRkLWNmYTNiYWZkM2E1YyIsImMiOjEwfQ%3D%3D",
+		tech: ["python", "PostgreSQL", "duckdb", "PowerBI"],
+		fullDescription: "An end-to-end marketing analytics solution designed to evaluate channel effectiveness, measure marketing ROI and support budget allocation decisions for a B2B life sciences business, built on synthetic data. The project integrates five disparate source systems through a Microsoft Fabric medallion architecture, transforming fragmented marketing and sales data into a reporting-ready star schema. It combines multi-touch attribution, interactive Power BI dashboards, investment scenario modelling and a Claude-powered Insights Assistant to help decision-makers understand performance, identify inefficiencies and explore marketing investment opportunities. Analytical reliability is backed by 28 automated data quality gates and 36 SQL reconciliation checks that rebuild every published figure.",
+		impact: ["Five source systems integrated; 99.4% of billed customers matched", "28 data quality gates and 36 SQL reconciliation checks", "Attribution, scenario modelling and an AI Insights Assistant"],
+		featured: true,
+	},
 	{
 		name: "E-commerce Reviews – What frustrates customers most?",
 		categories: [ProjectTypes.CUSTOMER, ProjectTypes.WEBAPP],
@@ -368,7 +382,7 @@ export const PROJECTS: IProject[] = [
 	},
 	{
 		name: "VN Stock Market Pipeline – One dataset from scattered web pages",
-		categories: [ProjectTypes.MARKETS, ProjectTypes.WEBAPP],
+		categories: [ProjectTypes.MARKETS, ProjectTypes.PIPELINE, ProjectTypes.WEBAPP],
 		image: "/projects/vn-stock.png",
 		description: "Fundamentals for Vietnamese stocks are scattered across web portals. A Selenium + BeautifulSoup pipeline pulled ratios and dividend history for 1,567 of 1,572 listed companies, plus a screener app to explore them.",
 		gradient: ["#14532d", "#4ade80"],

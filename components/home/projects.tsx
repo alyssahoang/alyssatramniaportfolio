@@ -13,6 +13,7 @@ const CATEGORIES = [
 	{ value: ProjectTypes.OPS, label: "Retail & Operations" },
 	{ value: ProjectTypes.MARKETS, label: "Markets & Media" },
 	{ value: ProjectTypes.BI, label: "BI & Dashboards" },
+	{ value: ProjectTypes.PIPELINE, label: "Data Pipeline" },
 	{ value: ProjectTypes.HEALTH, label: "Health" },
 	{ value: ProjectTypes.WEBAPP, label: "Web App" },
 ];
