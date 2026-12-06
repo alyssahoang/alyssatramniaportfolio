@@ -264,7 +264,7 @@ export const PROJECTS: IProject[] = [
 	{
 		name: "Marketing Channel Intelligence – End-to-End Analytics & AI Solution",
 		categories: [ProjectTypes.PIPELINE, ProjectTypes.BI],
-		image: "/projects/marketing-channels.png",
+		image: "/projects/marketing-channels.gif",
 		description: "Transforming fragmented marketing and sales data into actionable intelligence through a Microsoft Fabric pipeline, multi-touch attribution, investment scenario modelling and AI-powered decision support.",
 		gradient: ["#172554", "#1d4ed8"],
 		url: "https://github.com/alyssahoang/marketing-channel-intelligence",
