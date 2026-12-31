@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DP-600 Practice Test: 51 Original Questions</title>
-<meta name="description" content="Free timed DP-600 practice test with 51 original questions, a case study, explanations and a score for each skill area.">
+<title>DP-600 Practice Test 1: 51 Original Questions</title>
+<meta name="description" content="Free timed DP-600 practice test 1 with 51 original questions, a case study, explanations and a score for each skill area.">
 <link rel="canonical" href="https://alyssatramnia.com/tools/dp-600/practice-test/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0e1115">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alyssa Tramnia">
-<meta property="og:title" content="DP-600 Practice Test: 51 Original Questions">
-<meta property="og:description" content="Free timed DP-600 practice test with 51 original questions, a case study, explanations and a score for each skill area.">
+<meta property="og:title" content="DP-600 Practice Test 1: 51 Original Questions">
+<meta property="og:description" content="Free timed DP-600 practice test 1 with 51 original questions, a case study, explanations and a score for each skill area.">
 <meta property="og:url" content="https://alyssatramnia.com/tools/dp-600/practice-test/">
 <meta property="og:image" content="https://alyssatramnia.com/tools/dp-600/preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,34 +19,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/tools/dp-600/style.css">
-<style>
-  header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--panel);z-index:2}
-  header{top:0;justify-content:space-between;border-bottom:1px solid var(--line)}
-  footer{bottom:0;border-top:1px solid var(--line)}
-  main{max-width:900px;margin:0 auto;padding:80px 20px 100px}
-  #timer{font-variant-numeric:tabular-nums}
-  .tag{color:var(--sub);font-size:14px}
-  pre{background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.45 Consolas,Menlo,monospace;margin:8px 0}
-  label.opt{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
-  label.opt:hover{border-color:var(--accent)}
-  label.opt>div{flex:1;min-width:0}
-  label.opt pre{margin:0}
-  label.opt input{accent-color:var(--accent);margin-top:5px}
-  label.right{border:2px solid var(--ok);background:var(--ok-bg)}
-  label.wrong{border:2px solid var(--bad);background:var(--bad-bg)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:16px 0}
-  .grid button{padding:10px 0;background:var(--ground)}
-  .grid button.done{background:#1d4a45}
-  .grid button.flag{border:2px solid var(--bad)}
-  .spacer{flex:1}
-  .verdict{font-weight:700}
-  .verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
-  @media(max-width:640px){
-    header,footer{padding:8px 12px;gap:6px;font-size:14px}
-    footer button{padding:8px 10px}
-    .card{padding:16px}
-  }
-</style>
+<link rel="stylesheet" href="/tools/dp-600/test.css">
 </head>
 <body>
 <header><a href="/tools/dp-600/">← DP-600 guide</a><span id="progress"></span><span id="timer" role="timer"></span></header>
@@ -54,8 +27,8 @@
 <footer id="footer"></footer>
 <script>
 // [area, question, options, correct indexes, explanation, Learn page, 1 if case study]. Text inside ``` renders as code.
+const TEST=1;
 const M="Maintain a data analytics solution", P="Prepare data", S="Implement and manage semantic models";
-const DOCS="https://learn.microsoft.com/en-us/";
 const Q=[
 [M,"A user must read one report in a workspace and must not get access to the other reports there. What should you do?",["Add the user to the workspace as Viewer","Share the report with the user","Add the user to the workspace as Contributor","Add the user to the workspace as Member"],[1],"Sharing grants read access to that report and its underlying semantic model. Every workspace role, including Viewer, opens the whole workspace.","power-bi/collaborate-share/service-share-dashboards"],
 [M,"You need to keep a Power BI report and its semantic model in source control as text files that produce readable diffs. Which format should you save from Power BI Desktop?",["PBIX","PBIT","PBIP","PBIDS"],[2],"A Power BI project (PBIP) stores the report and model definitions as folders of text files.","power-bi/developer/projects/projects-overview"],
@@ -109,6 +82,7 @@ const Q=[
 [S,"Case: How should you restrict each store manager to their own store?",["One report per store","A slicer set to the manager's store","Dynamic RLS using USERPRINCIPALNAME() and a manager-to-store table","Object-level security on the Store table"],[2],"One dynamic role filters rows by the signed-in user. A slicer is not security.","fabric/security/service-admin-row-level-security",1],
 [M,"Case: Which TWO features meet the release requirements? Choose two.",["Git integration","Deployment pipelines","The Capacity Metrics app","Endorsement"],[0,1],"Git integration keeps version history. Deployment pipelines promote content through test to production.","fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",1]
 ];
+const CASE_TITLE="Amber Kettle";
 const CASE=[
 ["Overview","Amber Kettle is a fictional tea retailer with 40 stores. It is moving its reporting to Microsoft Fabric."],
 ["Existing environment","Each store drops a daily CSV file of sales. Data engineers clean the files with PySpark. Analysts know T-SQL and not Python. All reports are built by hand in separate Excel files."],
@@ -116,73 +90,7 @@ const CASE=[
 ["Reporting requirements","Visuals must respond quickly over 200 million sales rows and show newly loaded data without a full import. Store managers read reports only and see only their own store."],
 ["Release requirements","Keep a version history of items. Test every change before it reaches production."]
 ];
-const caseHtml=()=>'<div class="card"><h3>Case study: Amber Kettle</h3>'+CASE.map(([t,b])=>"<details open><summary><b>"+t+"</b></summary><p>"+b+"</p></details>").join("")+"</div>";
-
-const LIMIT=100*60, L="ABCD";
-let i=0, ans, flags, left, tick, done;
-const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const fmt=s=>esc(s).replace(/```([\s\S]*?)```/g,"<pre>$1</pre>");
-const isRight=n=>ans[n].length===Q[n][3].length && Q[n][3].every(x=>ans[n].includes(x));
-const btn=(text,fn,cls="",off=false)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;b.className=cls;b.disabled=off;return b};
-const foot=(...els)=>$("footer").replaceChildren(...els);
-const gap=()=>Object.assign(document.createElement("span"),{className:"spacer"});
-
-function clock(){$("timer").textContent="Time remaining "+String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}
-
-function intro(){
-  clearInterval(tick);$("timer").textContent="";$("progress").textContent="";
-  $("main").innerHTML=`<div class="card"><h1>DP-600 practice test</h1><p>${Q.length} original practice questions, the last ${Q.filter(q=>q[6]).length} on a case study, ${LIMIT/60} minutes. You can flag questions, move back and forth and review before submitting. Answers and explanations appear only after you submit. The test submits itself when time runs out. Closing or reloading the page clears your answers.</p><p class="note">These are original practice questions, not real exam questions. This site is not affiliated with or endorsed by Microsoft. A score here does not predict an exam result.</p></div>`;
-  foot(gap(),btn("Start test",start,"primary"));
-}
-function start(){
-  ans=Q.map(()=>[]);flags=new Set();left=LIMIT;done=false;i=0;
-  const end=Date.now()+LIMIT*1000;
-  tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));clock();if(!left)submit()},500);
-  clock();show(0);
-}
-function options(n,review){
-  const [,, opts, key]=Q[n], type=key.length>1?"checkbox":"radio";
-  return opts.map((o,k)=>{
-    const picked=ans[n].includes(k);
-    let cls="", note="";
-    if(review){
-      if(picked&&!key.includes(k)){cls="wrong";note=" ✗ Your answer, incorrect"}
-      else if(key.includes(k)){cls="right";note=picked?" ✓ Your answer, correct":" ✓ Correct answer"}
-    }
-    return `<label class="opt ${cls}"><input type="${type}" name="q${n}" value="${k}" ${picked?"checked":""} ${review?"disabled":""}><div><b>${L[k]}.</b> ${fmt(o)}<span class="verdict ${cls==="wrong"?"no":"ok"}">${note}</span></div></label>`;
-  }).join("");
-}
-function show(n){
-  i=n;$("progress").textContent=`Question ${n+1} of ${Q.length}`;
-  $("main").innerHTML=(Q[n][6]?caseHtml():"")+`<div class="card"><div class="tag">${Q[n][0]}</div><p>${fmt(Q[n][1])}</p>${options(n,false)}</div>`;
-  $("main").onchange=()=>ans[i]=[...$("main").querySelectorAll("input:checked")].map(x=>+x.value);
-  const flag=btn(flags.has(n)?"Unflag":"Flag for review",()=>{flags.has(n)?flags.delete(n):flags.add(n);show(n)});
-  foot(flag,gap(),btn("Previous",()=>show(n-1),"",n===0),btn("Review all",overview),
-    n<Q.length-1?btn("Next",()=>show(n+1),"primary"):btn("Finish",overview,"primary"));
-  scrollTo(0,0);
-}
-function overview(){
-  $("progress").textContent="Review";
-  const open=ans.filter(a=>!a.length).length;
-  $("main").innerHTML=`<div class="card"><h2>Review your answers</h2><p>${open} unanswered, ${flags.size} flagged. Shaded means answered; an orange border means flagged.</p><div class="grid"></div></div>`;
-  Q.forEach((_,n)=>$("main").querySelector(".grid").append(btn(n+1,()=>show(n),(ans[n].length?"done ":"")+(flags.has(n)?"flag":""))));
-  foot(gap(),btn("Submit test",()=>{if(confirm(open?`${open} questions are unanswered. Submit anyway?`:"Submit your answers?"))submit()},"primary"));
-}
-function submit(){
-  if(done)return;done=true;clearInterval(tick);
-  const score=Q.filter((_,n)=>isRight(n)).length;
-  $("progress").textContent="Results";$("timer").textContent="";
-  const areas=[M,P,S].map(a=>{const ids=Q.map((q,n)=>n).filter(n=>Q[n][0]===a);return `<li>${a}: ${ids.filter(isRight).length}/${ids.length}</li>`}).join("");
-  const render=onlyWrong=>{
-    $("main").innerHTML=`<div class="card"><h2>${score} of ${Q.length} correct (${Math.round(score/Q.length*100)}%)</h2><ul>${areas}</ul></div>`+
-      Q.map((q,n)=>onlyWrong&&isRight(n)?"":(n===Q.findIndex(x=>x[6])?caseHtml():"")+`<div class="card"><div class="tag">Question ${n+1} · ${q[0]}</div><p class="verdict ${isRight(n)?"ok":"no"}">${isRight(n)?"Correct":ans[n].length?"Incorrect":"Not answered"}</p><p>${fmt(q[1])}</p>${options(n,true)}<p>${esc(q[4])}</p><p class="note"><a href="${DOCS+q[5]}" target="_blank" rel="noopener">Read more on Microsoft Learn</a></p></div>`).join("");
-    foot(btn(onlyWrong?"Show all":"Show missed only",()=>render(!onlyWrong)),gap(),btn("Retake",intro,"primary"));
-    scrollTo(0,0);
-  };
-  $("main").onchange=null;render(false);
-}
-intro();
 </script>
+<script src="/tools/dp-600/test.js"></script>
 </body>
 </html>

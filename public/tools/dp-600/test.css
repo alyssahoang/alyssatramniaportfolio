@@ -1,0 +1,27 @@
+/* Practice test pages only. Load after style.css. */
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--panel);z-index:2}
+header{top:0;justify-content:space-between;border-bottom:1px solid var(--line)}
+footer{bottom:0;border-top:1px solid var(--line)}
+main{max-width:900px;margin:0 auto;padding:80px 20px 100px}
+#timer{font-variant-numeric:tabular-nums}
+.tag{color:var(--sub);font-size:14px}
+pre{background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.45 Consolas,Menlo,monospace;margin:8px 0}
+label.opt{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+label.opt:hover{border-color:var(--accent)}
+label.opt>div{flex:1;min-width:0}
+label.opt pre{margin:0}
+label.opt input{accent-color:var(--accent);margin-top:5px}
+label.right{border:2px solid var(--ok);background:var(--ok-bg)}
+label.wrong{border:2px solid var(--bad);background:var(--bad-bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:16px 0}
+.grid button{padding:10px 0;background:var(--ground)}
+.grid button.done{background:#1d4a45}
+.grid button.flag{border:2px solid var(--bad)}
+.spacer{flex:1}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+@media(max-width:640px){
+  header,footer{padding:8px 12px;gap:6px;font-size:14px}
+  footer button{padding:8px 10px}
+  .card{padding:16px}
+}

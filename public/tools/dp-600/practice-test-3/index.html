@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP-600 Practice Test 3: 51 Original Questions</title>
+<meta name="description" content="Free timed DP-600 practice test 3 with 51 original questions, a case study, explanations and a score for each skill area.">
+<link rel="canonical" href="https://alyssatramnia.com/tools/dp-600/practice-test-3/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e1115">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alyssa Tramnia">
+<meta property="og:title" content="DP-600 Practice Test 3: 51 Original Questions">
+<meta property="og:description" content="Free timed DP-600 practice test 3 with 51 original questions, a case study, explanations and a score for each skill area.">
+<meta property="og:url" content="https://alyssatramnia.com/tools/dp-600/practice-test-3/">
+<meta property="og:image" content="https://alyssatramnia.com/tools/dp-600/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/tools/dp-600/style.css">
+<link rel="stylesheet" href="/tools/dp-600/test.css">
+</head>
+<body>
+<header><a href="/tools/dp-600/">← DP-600 guide</a><span id="progress"></span><span id="timer" role="timer"></span></header>
+<main id="main"><noscript>The practice test needs JavaScript.</noscript></main>
+<footer id="footer"></footer>
+<script>
+// [area, question, options, correct indexes, explanation, Learn page, 1 if case study]. Text inside ``` renders as code.
+const TEST=3;
+const M="Maintain a data analytics solution", P="Prepare data", S="Implement and manage semantic models";
+const Q=[
+[M,"Which workspace role lets a user view reports but not create, edit or delete items?",["Contributor","Member","Admin","Viewer"],[3],"Viewers can open content. Contributors, Members and Admins can also change it.","fabric/fundamentals/roles-workspaces"],
+[M,"Which role is needed to add another Admin to a workspace?",["Member","Contributor","Admin","Viewer"],[2],"Only Admins manage Admins.","fabric/fundamentals/roles-workspaces"],
+[M,"A workspace and its Git branch have both changed the same item. What must you do?",["Disconnect the workspace from Git","Resolve the conflict and choose which version to keep","Refresh the semantic model","Deploy the item to the next stage"],[1],"Fabric blocks the commit until you resolve the conflict. For each item you keep the workspace version or the Git version, or merge the two in Git.","fabric/cicd/git-integration/conflict-resolution"],
+[M,"Which Git providers can you connect a Fabric workspace to?",["Azure DevOps and GitHub","GitLab and Bitbucket","Azure DevOps only","GitHub and Bitbucket"],[0],"Fabric supports the cloud versions of Azure DevOps, GitHub and GitHub Enterprise.","fabric/cicd/git-integration/intro-to-git-integration"],
+[M,"What does a deployment pipeline compare between stages?",["Row counts in every table","Refresh durations","Capacity unit consumption","Item definitions and metadata"],[3],"The comparison shows which items differ in definition.","fabric/cicd/deployment-pipelines/compare-pipeline-content"],
+[M,"Which capability shows the chain from data source to report?",["Performance analyzer","Data profiling","Lineage view","Query folding"],[2],"Lineage view draws dependencies between items.","fabric/governance/lineage"],
+[M,"You need report readers in one group to see only rows for their department in a semantic model. What should you define?",["A perspective","A role with a row-level security filter","A display folder","A sensitivity label"],[1],"RLS filters rows by role. Perspectives are not security.","fabric/security/service-admin-row-level-security"],
+[M,"Which statement about a hidden column in a semantic model is true?",["It can still be queried by users with access to the model","It is encrypted","It is removed from memory","It is secured like object-level security"],[0],"Hiding a column shortens the field list. It is not a security feature.","analysis-services/tabular-models/hide-or-freeze-columns-ssas-tabular"],
+[M,"What lets you give a user access to one warehouse without a workspace role?",["A deployment rule","A Git branch","A shortcut","Item sharing"],[3],"Sharing grants access to the single item with chosen permissions.","fabric/data-warehouse/share-warehouse-manage-permissions"],
+[M,"Your tenant uses fully automated downstream inheritance. You apply a sensitivity label to a semantic model. What happens to unlabelled reports built on it?",["They lose their row-level security","Their data is masked row by row","They receive the same label","Their refresh stops"],[2],"The label flows to downstream content. It never replaces a label set by hand or a more restrictive one.","fabric/governance/service-security-sensitivity-label-downstream-inheritance"],
+[M,"Which endorsement badge identifies an item as the organisation's authoritative source of core data?",["Promoted","Master data","Favourite","Recommended"],[1],"Master data marks a core source and is applied by authorised users.","fabric/governance/endorsement-overview"],
+[M,"Which app shows capacity unit consumption by item?",["Fabric Capacity Metrics","Power Query Editor","Tabular Editor","OneLake file explorer"],[0],"The Capacity Metrics app reports compute use.","fabric/enterprise/metrics-app"],
+[P,"Which statement about OneLake shortcuts is true?",["They make a nightly copy of the data","They work only within one workspace","They give every user access to the source","They reference data without copying it"],[3],"A shortcut points to the data in place.","fabric/onelake/onelake-shortcuts"],
+[P,"Which item lets you write PySpark interactively against a lakehouse?",["Dataflow Gen2","Report","Notebook","Eventstream"],[2],"Notebooks run Spark code interactively.","fabric/data-engineering/how-to-use-notebook"],
+[P,"Which low-code item uses Power Query to load data into a lakehouse?",["KQL queryset","Dataflow Gen2","Spark job definition","Deployment pipeline"],[1],"Dataflow Gen2 provides Power Query with output destinations.","fabric/data-factory/dataflows-gen2-overview"],
+[P,"Which pipeline activity moves data from a source to a destination at scale?",["Copy activity","Wait activity","Set variable","If condition"],[0],"The copy activity is built for data movement.","fabric/data-factory/copy-data-activity"],
+[P,"A pipeline should load only rows changed since the last run. What should it store between runs?",["The report theme","A sensitivity label","The row count of the target only","A watermark value"],[3],"A watermark records the last processed change.","fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse"],
+[P,"Which T-SQL expression returns different values depending on conditions within a SELECT?",["GROUP BY","ORDER BY","CASE","OPTION"],[2],"CASE checks its conditions in order and returns the value for the first one that is true.","sql/t-sql/language-elements/case-transact-sql?view=fabric"],
+[P,"Which function counts unique customers?",["COUNT(*)","COUNT(DISTINCT CustomerID)","SUM(CustomerID)","MAX(CustomerID)"],[1],"DISTINCT counts each value once.","sql/t-sql/functions/count-transact-sql?view=fabric"],
+[P,"Which function computes a running total in T-SQL?",["SUM(Amount) OVER (ORDER BY OrderDate)","SUM(Amount) GROUP BY OrderDate","MAX(Amount) OVER ()","AVG(Amount)"],[0],"An ordered window accumulates values.","sql/t-sql/queries/select-over-clause-transact-sql?view=fabric"],
+[P,"Which function concatenates values from many rows into one string?",["CONCAT_WS on one row","REPLICATE","STUFF alone","STRING_AGG"],[3],"STRING_AGG aggregates rows into a delimited string.","sql/t-sql/functions/string-agg-transact-sql?view=fabric"],
+[P,"Why filter rows before joining two large tables?",["It changes the column types","It creates an index automatically","It reduces the data the join must process","It removes the need for keys"],[2],"Smaller inputs make joins cheaper.","fabric/data-warehouse/guidelines-warehouse-performance"],
+[P,"Which statement about a lakehouse SQL analytics endpoint is true?",["It allows DELETE on tables","It allows views but not updates to Delta table data","It runs PySpark","It stores KQL databases"],[1],"The endpoint is read-only for table data but supports views.","fabric/data-engineering/lakehouse-sql-analytics-endpoint"],
+[P,"Which KQL operator returns only chosen columns?",["project","summarize","union","count"],[0],"project selects and can rename columns.","kusto/query/project-operator?view=microsoft-fabric"],
+[P,"Which KQL aggregation returns the row with the latest Timestamp for each device?",["summarize count() by DeviceId","distinct DeviceId","take 1","summarize arg_max(Timestamp, *) by DeviceId"],[3],"arg_max returns the row holding the maximum.","kusto/query/arg-max-aggregation-function?view=microsoft-fabric"],
+[P,"Which KQL function returns the time one week ago?",["bin(7d)","datetime_diff(7)","ago(7d)","startofweek(7)"],[2],"ago subtracts a timespan from the current time.","kusto/query/ago-function?view=microsoft-fabric"],
+[P,"In PySpark, which method keeps rows that meet a condition?",["select","filter","withColumnRenamed","union"],[1],"filter, or where, selects rows.","azure/databricks/pyspark/reference/classes/dataframe/filter"],
+[P,"Which PySpark method combines aggregates with groupBy?",["agg","cast","alias","limit"],[0],"agg applies aggregate functions to groups.","azure/databricks/pyspark/reference/classes/groupeddata/agg"],
+[P,"A join between a huge table and a tiny lookup table is slow because of shuffling. What helps?",["Sort both tables first","Repartition both tables to one partition","Collect the large table to the driver","Broadcast the small table"],[3],"Broadcasting sends the small table to every worker, so the large table does not need to be shuffled.","azure/databricks/pyspark/reference/functions/broadcast"],
+[P,"Which schema design has one central fact table joined to denormalised dimensions?",["Snowflake schema","Third normal form","Star schema","Key-value store"],[2],"A star schema keeps dimensions flat.","power-bi/guidance/star-schema"],
+[P,"What defines the grain of a fact table?",["The number of columns","What one row represents","The storage size","The report that uses it"],[1],"Grain fixes the level of detail.","fabric/data-warehouse/dimensional-modeling-fact-tables"],
+[P,"Which value type belongs in a fact table?",["Numeric measurements and dimension keys","Long product descriptions","Customer addresses","Category names only"],[0],"Facts hold measurements and keys. Descriptions belong in dimensions.","fabric/data-warehouse/dimensional-modeling-fact-tables"],
+[P,"Orders arrive for a product not yet in the dimension. What is a common way to handle this?",["Drop the orders silently","Stop all future loads","Delete the dimension","Assign an unknown or inferred member and update it later"],[3],"A placeholder member lets the facts load now. You update it when the product details arrive.","fabric/data-warehouse/dimensional-modeling-load-tables"],
+[P,"Which table format do lakehouse tables in Fabric use by default?",["CSV","JSON","Delta Lake","Avro"],[2],"Lakehouse tables use Delta Lake, which stores Parquet files with a transaction log.","fabric/data-engineering/lakehouse-and-delta-tables"],
+[S,"Which DAX function changes the filter context of an expression?",["SUMMARIZE","CALCULATE","CONCATENATE","FORMAT"],[1],"CALCULATE evaluates an expression under modified filters.","dax/calculate-function-dax"],
+[S,"Which iterator returns the average of a row-level expression?",["AVERAGEX","AVERAGE","COUNTROWS","MEDIAN"],[0],"AVERAGEX evaluates per row and averages.","dax/averagex-function-dax"],
+[S,"Which function returns a table of unique values from a column as filtered in context?",["ALL","RELATED","EARLIER","VALUES"],[3],"VALUES respects the current filters.","dax/values-function-dax"],
+[S,"Which function fetches a column from the one side of a relationship in a row context?",["RELATEDTABLE","LOOKUPVALUE on itself","RELATED","ALLEXCEPT"],[2],"RELATED follows a many-to-one relationship.","dax/related-function-dax"],
+[S,"Which function keeps existing filters while adding one inside CALCULATE?",["REMOVEFILTERS","KEEPFILTERS","ALL","ALLSELECTED"],[1],"By default, a CALCULATE filter replaces existing filters on the same column. KEEPFILTERS combines the two.","dax/keepfilters-function-dax"],
+[S,"In a percentage measure, which function returns the total for everything selected in the report's slicers as the denominator?",["ALLSELECTED","USERELATIONSHIP","PATH","RANKX"],[0],"ALLSELECTED keeps outer selections while removing the visual's own filters.","dax/allselected-function-dax"],
+[S,"What must a date table contain to be marked as a date table?",["Only month names","Duplicate dates per sale","A text date column","A column of unique, contiguous dates"],[3],"Time intelligence needs an unbroken date column.","power-bi/transform-model/desktop-date-tables"],
+[S,"Which relationship type between two tables needs care because neither side is unique?",["One-to-many","Many-to-one","Many-to-many","One-to-one"],[2],"Both columns can hold duplicate values, so one row can match many on each side and totals need checking.","power-bi/transform-model/desktop-relationships-understand"],
+[S,"An Import fact table stores one row per order line, but reports only show monthly totals by product. Which change reduces the model size most?",["Add calculated columns for the totals","Summarise the rows by month and product before loading","Store the amounts as text","Enable auto date/time"],[1],"Loading summarised data cuts the number of rows. The trade-off is that reports lose the order line detail.","power-bi/guidance/import-modeling-data-reduction"],
+[S,"What happens when a Direct Lake model is reframed?",["It points to the latest version of the Delta tables","It imports every row again","It deletes the Delta log","It converts to DirectQuery permanently"],[0],"Framing updates the file references the model reads.","fabric/fundamentals/direct-lake-how-it-works"],
+[S,"Which endpoint do you use to deploy model changes from Tabular Editor to the service?",["SQL analytics endpoint","Eventstream endpoint","OneLake file endpoint","XMLA read-write endpoint"],[3],"Tools such as Tabular Editor change model metadata through the XMLA endpoint, which must allow read-write.","fabric/enterprise/powerbi/service-premium-connect-tools"],
+[S,"Which feature organises measures into groups in the field list?",["Perspectives","Calculation groups","Display folders","Field parameters"],[2],"Display folders group measures and columns inside a table's field list.","power-bi/transform-model/desktop-measures"],
+[S,"Which DAX function counts the rows of a table?",["DISTINCT","COUNTROWS","SUMMARIZE","SELECTEDVALUE"],[1],"COUNTROWS returns the number of rows in a table.","dax/countrows-function-dax"],
+[P,"Case: How should the appointment tables be used without duplication?",["Create a OneLake shortcut","Export them to CSV","Copy them with a nightly pipeline","Load them with a Dataflow Gen2"],[0],"A shortcut reads the data where it is.","fabric/onelake/onelake-shortcuts",1],
+[P,"Case: How should you keep only the latest record for each appointment?",["SELECT DISTINCT on all columns","TOP 1 ordered by modified time","GROUP BY modified time","ROW_NUMBER partitioned by appointment, ordered by modified time descending, then keep 1"],[3],"The window numbers each appointment's versions.","sql/t-sql/functions/row-number-transact-sql?view=fabric",1],
+[S,"Case: What should you configure to shorten the model refresh?",["Large semantic model storage format","Object-level security","Incremental refresh","A field parameter"],[2],"Incremental refresh reloads only the recent partitions and leaves older ones unchanged.","power-bi/connect-data/incremental-refresh-overview",1],
+[S,"Case: How should you hide phone numbers from report readers, including metadata?",["Set the column to hidden","Object-level security on the column","A report-level filter","Dynamic format string"],[1],"OLS secures the column and its metadata for Viewers.","fabric/security/service-admin-object-level-security",1]
+];
+const CASE_TITLE="Saltmarsh Clinics";
+const CASE=[
+["Overview","Saltmarsh Clinics is a fictional group of physiotherapy clinics."],
+["Existing environment","Appointment data sits in Delta tables owned by another team's Fabric workspace. A semantic model in Import mode takes hours to refresh, although only the last two months change."],
+["Data requirements","Use the appointment tables without duplicating them. Keep only the latest record for each appointment."],
+["Reporting requirements","Shorten refresh. Patient phone numbers must be invisible to report readers, including in model metadata."],
+["Release requirements","Promote content from development to production, pointing production at the production data source."]
+];
+</script>
+<script src="/tools/dp-600/test.js"></script>
+</body>
+</html>
