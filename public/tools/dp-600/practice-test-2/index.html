@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP-600 Practice Test 2: 51 Original Questions</title>
+<meta name="description" content="Free timed DP-600 practice test 2 with 51 original questions, a case study, explanations and a score for each skill area.">
+<link rel="canonical" href="https://alyssatramnia.com/tools/dp-600/practice-test-2/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e1115">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alyssa Tramnia">
+<meta property="og:title" content="DP-600 Practice Test 2: 51 Original Questions">
+<meta property="og:description" content="Free timed DP-600 practice test 2 with 51 original questions, a case study, explanations and a score for each skill area.">
+<meta property="og:url" content="https://alyssatramnia.com/tools/dp-600/practice-test-2/">
+<meta property="og:image" content="https://alyssatramnia.com/tools/dp-600/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/tools/dp-600/style.css">
+<link rel="stylesheet" href="/tools/dp-600/test.css">
+</head>
+<body>
+<header><a href="/tools/dp-600/">← DP-600 guide</a><span id="progress"></span><span id="timer" role="timer"></span></header>
+<main id="main"><noscript>The practice test needs JavaScript.</noscript></main>
+<footer id="footer"></footer>
+<script>
+// [area, question, options, correct indexes, explanation, Learn page, 1 if case study]. Text inside ``` renders as code.
+const TEST=2;
+const M="Maintain a data analytics solution", P="Prepare data", S="Implement and manage semantic models";
+const Q=[
+[M,"Which workspace role can add other users as Members but cannot delete the workspace?",["Admin","Contributor","Member","Viewer"],[2],"Members can add users at Member level or lower. Only Admins can delete the workspace.","fabric/fundamentals/roles-workspaces"],
+[M,"A user needs to build new reports on a shared semantic model without a workspace role. Which permission should you grant on the model?",["Reshare","Build","Write","Subscribe"],[1],"Build permission lets a user create content on the model.","power-bi/connect-data/service-datasets-build-permissions"],
+[M,"You want to work on changes in isolation before merging them into the main branch of a Git-connected workspace. What should you do?",["Branch out to another workspace","Deploy to the Test stage","Save a copy of each item in the same workspace","Disconnect the workspace from Git"],[0],"Branching out creates a new Git branch and connects it to a separate workspace, so your changes stay isolated until you merge them.","fabric/cicd/git-integration/branched-workspace"],
+[M,"Which files in a Power BI project (PBIP) describe the semantic model as readable text?",["PBIX files","CSV files","PBIDS files","TMDL files"],[3],"Tabular Model Definition Language (TMDL) stores the model as folders of text files.","power-bi/developer/projects/projects-dataset"],
+[M,"A deployment pipeline shows that an item differs between Test and Production. What does deploying that item do?",["Copies all table data to the target","Deletes the source item","Overwrites the target item's definition with the source definition","Creates a second copy with a new name"],[2],"Deployment copies item definitions and metadata, not data.","fabric/cicd/deployment-pipelines/understand-the-deployment-process"],
+[M,"Users query a warehouse with T-SQL. A group must be unable to select from one table while reading others. What should you use?",["A sensitivity label","Object-level permissions with GRANT and DENY","Endorsement","A lineage view"],[1],"T-SQL permissions control access to individual objects.","fabric/data-warehouse/sql-granular-permissions"],
+[M,"Which warehouse feature filters rows for each user inside the database engine?",["A security policy with a filter predicate","Dynamic data masking","A view ordering clause","A table statistic"],[0],"A filter predicate silently removes rows the user may not see.","fabric/data-warehouse/row-level-security"],
+[M,"You want to mark a lakehouse as ready for others to use, and you have write permission but no certification rights. Which endorsement can you apply?",["Certified","Master data","Featured","Promoted"],[3],"Anyone with write permission can promote an item. Certified and Master data need an authorised reviewer.","fabric/governance/endorsement-overview"],
+[M,"Where do you check which items consume a semantic model before renaming a column?",["Monitor hub","Refresh history","Impact analysis","Capacity Metrics app"],[2],"Impact analysis lists downstream workspaces, reports and dashboards.","fabric/governance/impact-analysis"],
+[M,"Which kind of access lets a user read and change the data in every lakehouse of a workspace through Spark?",["The Viewer workspace role","The Contributor workspace role","Sharing one report","Building on one semantic model"],[1],"Contributors, Members and Admins can read and write all lakehouse data in the workspace. Viewers read tables through the SQL analytics endpoint.","fabric/data-engineering/workspace-roles-lakehouse"],
+[M,"A scheduled notebook failed overnight. Where do you find the run and its error across Fabric items?",["Monitor hub","Lineage view","Deployment pipeline","OneLake catalog"],[0],"Monitor hub lists item runs with their status.","fabric/admin/monitoring-hub"],
+[M,"Which Power BI file type reuses a report design and prompts for parameter values when opened?",["PBIDS","PBIX","PDF","PBIT"],[3],"A template prompts for parameters and then loads data.","power-bi/create-reports/desktop-templates"],
+[P,"You need to ingest a stream of device events and route it to an eventhouse with no code. What should you use?",["Dataflow Gen2","Deployment pipeline","Eventstream","Semantic model"],[2],"Eventstream captures, transforms and routes real-time events.","fabric/real-time-intelligence/event-streams/overview"],
+[P,"Which feature continuously replicates an operational database into Fabric without building pipelines?",["Shortcut transformation","Mirroring","Incremental refresh","Deployment rules"],[1],"Mirroring keeps a near real-time copy in OneLake.","fabric/mirroring/overview"],
+[P,"Which Fabric item is designed for high-volume time-series data queried with KQL?",["Eventhouse","Warehouse","Lakehouse","Semantic model"],[0],"An eventhouse holds KQL databases optimised for event data.","fabric/real-time-intelligence/eventhouse"],
+[P,"How do you keep only the first ROW_NUMBER row of each group in T-SQL?",["HAVING ROW_NUMBER() = 1","WHERE ROW_NUMBER() = 1","GROUP BY TOP 1","Compute it in a CTE and filter it in the outer query"],[3],"Window functions cannot appear in WHERE or HAVING, so wrap them in a CTE.","sql/t-sql/functions/row-number-transact-sql?view=fabric"],
+[P,"You need all rows from two result sets with the same columns, keeping duplicates. Which operator should you use?",["UNION","INTERSECT","UNION ALL","EXCEPT"],[2],"UNION removes duplicates. UNION ALL keeps them.","sql/t-sql/language-elements/set-operators-union-transact-sql?view=fabric"],
+[P,"Which operator returns rows in the first query that do not appear in the second?",["INTERSECT","EXCEPT","UNION","CROSS APPLY"],[1],"EXCEPT returns the distinct rows of the first query that the second query does not return.","sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql?view=fabric"],
+[P,"You need to find customers that have no matching orders. Which pattern works?",["LEFT JOIN Orders and filter where the order key IS NULL","INNER JOIN Orders","CROSS JOIN Orders","LEFT JOIN Orders and filter where the order key IS NOT NULL"],[0],"Unmatched left rows carry NULL in the right table's columns.","sql/t-sql/queries/from-transact-sql?view=fabric"],
+[P,"Which T-SQL expression returns the first day of the month for OrderDate?",["DATEPART(day, OrderDate)","DATEDIFF(month, 0, 1)","EOMONTH(OrderDate)","DATETRUNC(month, OrderDate)"],[3],"DATETRUNC truncates a date to the given part.","sql/t-sql/functions/datetrunc-transact-sql?view=fabric"],
+[P,"What should you create to present a reusable T-SQL query that stores no data?",["A table","A shortcut","A view","A statistic"],[2],"A view is a saved query.","sql/t-sql/statements/create-view-transact-sql?view=fabric"],
+[P,"Which warehouse object performs a multi-step load and accepts a parameter?",["A view","A stored procedure","A semantic model","A KQL function"],[1],"Stored procedures run a sequence of T-SQL statements with parameters.","sql/t-sql/statements/create-procedure-transact-sql?view=fabric"],
+[P,"Which KQL operator groups rows and computes aggregates?",["summarize","extend","project","mv-expand"],[0],"summarize aggregates by the listed columns.","kusto/query/summarize-operator?view=microsoft-fabric"],
+[P,"Which KQL filter finds rows whose Message contains the whole term 'timeout', case-insensitively and using the term index?",["contains_cs","==","matches regex","has"],[3],"has searches whole terms and is faster than substring operators.","kusto/query/has-operator?view=microsoft-fabric"],
+[P,"Which KQL function groups timestamps into 15-minute intervals?",["ago(15m)","todatetime(15)","bin(Timestamp, 15m)","format_datetime(Timestamp, '15')"],[2],"bin rounds values down to the interval.","kusto/query/bin-function?view=microsoft-fabric"],
+[P,"In PySpark, which method replaces NULL values in chosen columns?",["dropDuplicates","fillna","repartition","explain"],[1],"fillna substitutes a value for nulls.","azure/databricks/pyspark/reference/classes/dataframe/fillna"],
+[P,"Which PySpark expression saves a DataFrame as a managed Delta table?",["df.write.format(\"delta\").saveAsTable(\"sales\")","df.createOrReplaceTempView(\"sales\")","df.cache()","df.write.format(\"csv\").save(\"Files/sales\")"],[0],"saveAsTable writes the data and registers the table. A temporary view stores nothing and ends with the session.","fabric/data-engineering/lakehouse-notebook-load-data"],
+[P,"Queries on a large Delta table filter by OrderDate and CustomerID. CustomerID has millions of values. You want Spark to skip files without creating thousands of small partitions. What should you use?",["Partitioning by CustomerID","Partitioning by OrderDate and CustomerID","A shorter VACUUM retention period","Liquid clustering on OrderDate and CustomerID"],[3],"Liquid clustering groups related rows into well-sized files and copes with high-cardinality columns. Partitioning by such a column creates thousands of tiny folders and files.","fabric/data-engineering/liquid-clustering"],
+[P,"What does V-Order do to Parquet files in Fabric?",["Encrypts them for each user","Removes the ones the table no longer references","Reorganises and compresses them for faster reads","Splits them into one file per partition"],[2],"V-Order is a write-time optimisation that speeds up reads and can slow writes. New Fabric workspaces have it off by default.","fabric/data-engineering/delta-optimization-and-v-order"],
+[P,"You need to query a Delta table as it was at an earlier version. What makes this possible?",["V-Order","Delta time travel","A sensitivity label","A field parameter"],[1],"The Delta log records versions that can be queried while files are retained.","fabric/data-engineering/delta-lake-time-travel"],
+[P,"Which tool in Dataflow Gen2 shows the share of empty and distinct values per column?",["Data profiling in Power Query","Performance analyzer","Monitor hub","Lineage view"],[0],"Column quality and distribution views profile the data.","power-query/data-profiling-tools"],
+[P,"Which Power Query transformation turns month columns into Month and Value rows?",["Pivot column","Merge queries","Group by","Unpivot columns"],[3],"Unpivot converts columns into attribute-value rows.","power-query/unpivot-column"],
+[P,"Which Power Query operation adds rows from one table beneath another?",["Merge queries","Split column","Append queries","Fill down"],[2],"Append stacks rows. Merge joins two tables on matching columns.","power-query/append-queries"],
+[P,"A date dimension needs one row for every day, including days without sales. What is the right source?",["Distinct dates from the sales table","A generated calendar covering the full date range","The first row of each month","The auto date/time hidden tables"],[1],"A generated calendar has no gaps.","power-bi/guidance/model-date-tables"],
+[P,"Which key should a dimension that tracks history use in the fact table?",["A surrogate key for the dimension version","The customer name","The load timestamp of the fact","The natural key alone"],[0],"A surrogate key identifies the version in effect.","fabric/data-warehouse/dimensional-modeling-dimension-tables"],
+[S,"Which DAX function returns the year-to-date value of a measure when used with a date table?",["DATEDIFF","EARLIER","RANKX","TOTALYTD"],[3],"TOTALYTD evaluates an expression over the year to date.","dax/totalytd-function-dax"],
+[S,"Which expression returns the measure for the same period one year earlier?",["[Sales] - 365","CALCULATE([Sales], ALL('Date'))","CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))","PREVIOUSDAY('Date'[Date])"],[2],"SAMEPERIODLASTYEAR shifts the date filter back a year.","dax/sameperiodlastyear-function-dax"],
+[S,"Which function ranks products by sales within the current filter context?",["SUMX","RANKX","COUNTX","MAXX"],[1],"RANKX ranks an expression over a table.","dax/rankx-function-dax"],
+[S,"Which function returns the single selected value of a column, or an alternative when several are selected?",["SELECTEDVALUE","VALUES","DISTINCTCOUNT","FIRSTNONBLANK"],[0],"SELECTEDVALUE is convenient for dynamic titles and logic.","dax/selectedvalue-function-dax"],
+[S,"Which function inside a calculation item refers to the measure being modified?",["SELECTEDVALUE()","CURRENTGROUP()","ISINSCOPE()","SELECTEDMEASURE()"],[3],"SELECTEDMEASURE is the placeholder for the current measure.","dax/selectedmeasure-function-dax"],
+[S,"Which storage mode lets a small dimension serve both Import and DirectQuery relationships in a composite model?",["Import only","DirectQuery only","Dual","Push"],[2],"Dual tables act as Import or DirectQuery as the query requires.","power-bi/transform-model/desktop-storage-mode"],
+[S,"A model needs summary-level speed over a very large DirectQuery fact table. What should you add?",["More calculated columns","An aggregation table","A second report page","Bidirectional filters everywhere"],[1],"Aggregations answer summary queries from a smaller table.","power-bi/transform-model/aggregations-advanced"],
+[S,"Which relationship setting risks ambiguous filter paths and should be used sparingly?",["Bidirectional cross-filtering","Single-direction filtering","One-to-many cardinality","An inactive relationship"],[0],"Filtering both ways can create several paths between tables.","power-bi/guidance/relationships-bidirectional-filtering"],
+[S,"What should you hide from report authors in a well-designed star schema?",["Measures meant for reports","Dimension attributes","The date table's Year column","Foreign key columns in fact tables"],[3],"Foreign keys support relationships. Hiding them steers authors to the dimension columns, which filter correctly.","power-bi/guidance/relationships-many-to-many"],
+[S,"You want a measure to display in thousands or millions depending on its value, and to stay numeric. What should you set?",["A display folder","A perspective","A dynamic format string","A sort-by column"],[2],"A dynamic format string is a DAX expression that returns the format. The measure keeps its data type, unlike a result from FORMAT.","power-bi/create-reports/desktop-dynamic-format-strings"],
+[S,"Month names sort alphabetically. What should you set?",["A calculation group","Sort by column on the month number","A new relationship","Summarise by Count"],[1],"Sort by column orders names by another column.","power-bi/create-reports/desktop-sort-by-column"],
+[S,"Which tool checks a semantic model against a set of design rules?",["Best Practice Analyzer in Tabular Editor","Performance analyzer","Data profiling","Monitor hub"],[0],"Best Practice Analyzer evaluates the model against rules you choose and lists every violation.","power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-validate"],
+[P,"Case: Which item should receive the sensor readings for queries within seconds?",["A warehouse loaded nightly","An Import semantic model","A monthly Excel export","An eventhouse fed by an eventstream"],[3],"Eventstream and eventhouse are built for real-time ingestion and querying.","fabric/real-time-intelligence/event-streams/overview",1],
+[P,"Case: How should the customer records be kept synchronised?",["A nightly notebook that copies the table","A pipeline with a Copy activity","Mirroring","A calculated table"],[2],"Mirroring replicates Azure SQL Database into OneLake continuously, with no pipeline to build.","fabric/mirroring/azure-sql-database",1],
+[S,"Case: What gives all finance reports one set of measures?",["A copy of the model per report","One shared semantic model that the reports connect to","Measures rebuilt in Excel","One dashboard per city"],[1],"A shared model defines each measure once.","power-bi/connect-data/service-datasets-across-workspaces",1],
+[M,"Case: How should readers recognise the approved model?",["Certify it","Add \"Final\" to its name","Apply a sensitivity label","Apply object-level security"],[0],"Certification shows that an authorised reviewer approved the item. A sensitivity label classifies data and does not signal approval.","fabric/governance/endorsement-overview",1]
+];
+const CASE_TITLE="Fernhill Cycles";
+const CASE=[
+["Overview","Fernhill Cycles is a fictional bicycle rental company with stations in 12 cities."],
+["Existing environment","Bike sensors send location and battery readings every few seconds. Finance staff export monthly figures to Excel and rebuild the same measures in each file."],
+["Data requirements","Operations staff must query sensor readings within seconds of arrival. Customer records come from an Azure SQL database and must stay synchronised without custom pipelines."],
+["Reporting requirements","All finance reports must use one shared set of measure definitions. City managers see only their own city."],
+["Governance requirements","Readers must be able to tell which model is officially approved."]
+];
+</script>
+<script src="/tools/dp-600/test.js"></script>
+</body>
+</html>

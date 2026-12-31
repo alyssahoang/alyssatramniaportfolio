@@ -19,7 +19,7 @@ if (typeof window !== "undefined") {
 }
 
 const DESCRIPTION =
-	"Free browser tools for Power BI and Microsoft Fabric: a report layout generator with a matching theme and .pbip project, and a DP-600 guide with a timed practice test.";
+	"Free browser tools for Power BI and Microsoft Fabric: a report layout generator with a matching theme and .pbip project, and a DP-600 guide with three timed practice tests.";
 
 export default function Tools() {
 	const [loaded, setLoaded] = useState(false);

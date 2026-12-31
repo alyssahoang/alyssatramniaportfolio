@@ -869,13 +869,13 @@ export const TOOLS: ITool[] = [
 	},
 	{
 		slug: "dp-600",
-		name: "DP-600 Guide and Practice Test",
-		tagline: "An introduction to the Microsoft Fabric analytics exam, with a timed test",
+		name: "DP-600 Guide and Practice Tests",
+		tagline: "An introduction to the Microsoft Fabric analytics exam, with three timed tests",
 		description:
-			"Read what the exam covers, how to book it and where to study for free, then sit a practice test. The questions are original, not real exam questions, and the site is not affiliated with Microsoft.",
+			"Read what the exam covers, how to book it and where to study for free, then sit the practice tests. The questions are original, not real exam questions, and the site is not affiliated with Microsoft.",
 		topic: "Microsoft Fabric",
 		date: "Dec 2026",
-		meta: "51 questions · 1 case study · 100 minutes",
+		meta: "3 tests · 51 questions each · 100 minutes",
 		href: "/tools/dp-600/",
 		image: "/tools/dp-600/preview.png",
 		imageAlt:
