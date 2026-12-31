@@ -1,0 +1,16 @@
+/* Shared by the DP-600 guide and its practice test. Colours follow the site. */
+@font-face{font-family:"Google Sans";src:url("/fonts/GoogleSans-Medium.woff2") format("woff2"),url("/fonts/GoogleSans-Medium.woff") format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Google Sans";src:url("/fonts/GoogleSans-Bold.woff2") format("woff2"),url("/fonts/GoogleSans-Bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ground:#0e1115;--panel:#14181d;--raised:#1f242b;--ink:#e6e9ed;--sub:#a3acb8;--line:#2f3640;--accent:#57C785;--accent-ink:#0b1512;--ok:#2fc4d6;--ok-bg:#0c2b30;--bad:#ff8a3d;--bad-bg:#331c0c}
+*{box-sizing:border-box}
+body{margin:0;font:500 16px/1.6 "Google Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ground);-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.button{font:inherit;display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.button:hover{border-color:var(--accent)}
+button.primary,.button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button.primary:hover,.button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:16px}
+.note{color:var(--sub);font-size:14px}

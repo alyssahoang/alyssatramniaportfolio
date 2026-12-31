@@ -845,7 +845,7 @@ export interface ITool {
 }
 
 // Shown in the tools hero — bump manually when a tool ships or changes.
-export const TOOLS_LAST_UPDATED = "Sep 2026";
+export const TOOLS_LAST_UPDATED = "Dec 2026";
 
 export const TOOLS: ITool[] = [
 	{
@@ -865,6 +865,25 @@ export const TOOLS: ITool[] = [
 			"Navigation that follows your real Power BI page names",
 			"Theme colors in Power BI's own slot order, in light or dark mode",
 			"Exports PNG, SVG, a theme JSON and a .pbip project with placeholder visuals",
+		],
+	},
+	{
+		slug: "dp-600",
+		name: "DP-600 Guide and Practice Test",
+		tagline: "An introduction to the Microsoft Fabric analytics exam, with a timed test",
+		description:
+			"Read what the exam covers, how to book it and where to study for free, then sit a practice test. The questions are original, not real exam questions, and the site is not affiliated with Microsoft.",
+		topic: "Microsoft Fabric",
+		date: "Dec 2026",
+		meta: "51 questions · 1 case study · 100 minutes",
+		href: "/tools/dp-600/",
+		image: "/tools/dp-600/preview.png",
+		imageAlt:
+			"DP-600 practice test results: a wrong answer highlighted in orange next to the correct answer in teal",
+		features: [
+			"Skill areas, booking, price in Poland and renewal, checked against Microsoft Learn",
+			"Timer, flags and a review screen, with answers hidden until you submit",
+			"A score for each skill area, with explanations and links to Microsoft Learn",
 		],
 	},
 ];

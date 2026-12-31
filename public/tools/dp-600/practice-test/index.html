@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP-600 Practice Test: 51 Original Questions</title>
+<meta name="description" content="Free timed DP-600 practice test with 51 original questions, a case study, explanations and a score for each skill area.">
+<link rel="canonical" href="https://alyssatramnia.com/tools/dp-600/practice-test/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e1115">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alyssa Tramnia">
+<meta property="og:title" content="DP-600 Practice Test: 51 Original Questions">
+<meta property="og:description" content="Free timed DP-600 practice test with 51 original questions, a case study, explanations and a score for each skill area.">
+<meta property="og:url" content="https://alyssatramnia.com/tools/dp-600/practice-test/">
+<meta property="og:image" content="https://alyssatramnia.com/tools/dp-600/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/tools/dp-600/style.css">
+<style>
+  header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--panel);z-index:2}
+  header{top:0;justify-content:space-between;border-bottom:1px solid var(--line)}
+  footer{bottom:0;border-top:1px solid var(--line)}
+  main{max-width:900px;margin:0 auto;padding:80px 20px 100px}
+  #timer{font-variant-numeric:tabular-nums}
+  .tag{color:var(--sub);font-size:14px}
+  pre{background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.45 Consolas,Menlo,monospace;margin:8px 0}
+  label.opt{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+  label.opt:hover{border-color:var(--accent)}
+  label.opt>div{flex:1;min-width:0}
+  label.opt pre{margin:0}
+  label.opt input{accent-color:var(--accent);margin-top:5px}
+  label.right{border:2px solid var(--ok);background:var(--ok-bg)}
+  label.wrong{border:2px solid var(--bad);background:var(--bad-bg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:16px 0}
+  .grid button{padding:10px 0;background:var(--ground)}
+  .grid button.done{background:#1d4a45}
+  .grid button.flag{border:2px solid var(--bad)}
+  .spacer{flex:1}
+  .verdict{font-weight:700}
+  .verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+  @media(max-width:640px){
+    header,footer{padding:8px 12px;gap:6px;font-size:14px}
+    footer button{padding:8px 10px}
+    .card{padding:16px}
+  }
+</style>
+</head>
+<body>
+<header><a href="/tools/dp-600/">← DP-600 guide</a><span id="progress"></span><span id="timer" role="timer"></span></header>
+<main id="main"><noscript>The practice test needs JavaScript.</noscript></main>
+<footer id="footer"></footer>
+<script>
+// [area, question, options, correct indexes, explanation, Learn page, 1 if case study]. Text inside ``` renders as code.
+const M="Maintain a data analytics solution", P="Prepare data", S="Implement and manage semantic models";
+const DOCS="https://learn.microsoft.com/en-us/";
+const Q=[
+[M,"A user must read one report in a workspace and must not get access to the other reports there. What should you do?",["Add the user to the workspace as Viewer","Share the report with the user","Add the user to the workspace as Contributor","Add the user to the workspace as Member"],[1],"Sharing grants read access to that report and its underlying semantic model. Every workspace role, including Viewer, opens the whole workspace.","power-bi/collaborate-share/service-share-dashboards"],
+[M,"You need to keep a Power BI report and its semantic model in source control as text files that produce readable diffs. Which format should you save from Power BI Desktop?",["PBIX","PBIT","PBIP","PBIDS"],[2],"A Power BI project (PBIP) stores the report and model definitions as folders of text files.","power-bi/developer/projects/projects-overview"],
+[M,"You have a deployment pipeline with Development, Test and Production stages. A data source differs in each stage. What should you configure so that deployment points each stage to its own source?",["Deployment rules","Row-level security","Incremental refresh","A sensitivity label"],[0],"Deployment rules override data source and parameter values in the target stage.","fabric/cicd/deployment-pipelines/create-rules"],
+[M,"You plan to change a lakehouse table and need to know which semantic models and reports depend on it. What should you use?",["The Monitor hub","Lineage view and impact analysis","The Capacity Metrics app","Refresh history"],[1],"Lineage view and impact analysis list downstream items. The Monitor hub shows job runs.","fabric/governance/impact-analysis"],
+[M,"You want other report authors to see that a semantic model is the trusted organisational source. Any user with write permission must not be able to apply this status without authorisation. Which endorsement should you use?",["Promoted","Certified","Favourite","Featured"],[1],"Only reviewers authorised in the certification settings can certify an item. Anyone with write permission on the item can promote it.","fabric/governance/endorsement-overview"],
+[P,"Analysts need to write T-SQL that inserts, updates and deletes rows in a Fabric item. Which item should you create?",["Lakehouse, through its SQL analytics endpoint","Warehouse","Eventhouse","Semantic model"],[1],"A warehouse supports T-SQL data modification. A lakehouse SQL analytics endpoint is read-only for tables.","fabric/data-warehouse/data-warehousing"],
+[P,"You need to use Delta tables from another workspace in your lakehouse without copying the data. What should you create?",["A shortcut","A pipeline Copy activity","A Dataflow Gen2","A deployment pipeline"],[0],"A shortcut references the data where it is stored.","fabric/onelake/onelake-shortcuts"],
+[P,"A table Sales holds several rows per OrderID. Which query returns only the latest row for each order, based on ModifiedAt?",["```SELECT DISTINCT OrderID, ModifiedAt\nFROM Sales;```","```SELECT OrderID, MAX(ModifiedAt)\nFROM Sales\nGROUP BY OrderID;```","```WITH r AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY OrderID ORDER BY ModifiedAt DESC) AS rn\n  FROM Sales)\nSELECT * FROM r WHERE rn = 1;```","```SELECT TOP 1 *\nFROM Sales\nORDER BY ModifiedAt DESC;```"],[2],"ROW_NUMBER numbers the rows within each order, newest first, so rn = 1 keeps the whole latest row.","sql/t-sql/functions/row-number-transact-sql?view=fabric"],
+[P,"You are designing a star schema. A customer can move between regions, and past sales must stay with the region that applied at the time. How should you model the customer dimension?",["Type 1 slowly changing dimension","Type 2 slowly changing dimension","Store the region only in the fact table key column","A many-to-many relationship to Region"],[1],"Type 2 adds a new row with its own surrogate key for each change, preserving history.","fabric/data-warehouse/dimensional-modeling-dimension-tables"],
+[P,"Which KQL query returns the number of events per hour for the last 24 hours?",["```Events\n| where Timestamp > ago(24h)\n| summarize count() by bin(Timestamp, 1h)```","```Events\n| project count() by Timestamp\n| where Timestamp > 24h```","```SELECT COUNT(*) FROM Events\nGROUP BY HOUR(Timestamp)```","```Events\n| extend count()\n| take 24```"],[0],"where filters the time window and summarize with bin groups the rows into one-hour buckets.","kusto/query/summarize-operator?view=microsoft-fabric"],
+[P,"A Delta table has many small files after frequent appends. Which command compacts them?",["VACUUM","OPTIMIZE","DESCRIBE HISTORY","ANALYZE TABLE"],[1],"OPTIMIZE combines small files. VACUUM removes files the table no longer references.","fabric/data-engineering/lakehouse-table-maintenance"],
+[P,"A PySpark DataFrame df has duplicate rows for CustomerID. You need one row per CustomerID and do not care which one is kept. Which expression should you use?",["df.distinct()","df.dropDuplicates([\"CustomerID\"])","df.dropna(subset=[\"CustomerID\"])","df.groupBy(\"CustomerID\")"],[1],"dropDuplicates with a column list removes duplicates on those columns. distinct compares every column.","azure/databricks/pyspark/reference/classes/dataframe/dropduplicates"],
+[P,"You need every row from Customers, including customers with no orders, plus their order data where it exists. Customers is the left table. Which join should you use?",["Inner join","Left outer join","Right outer join","Left anti join"],[1],"A left outer join keeps all left rows and fills unmatched order columns with NULL.","sql/t-sql/queries/from-transact-sql?view=fabric"],
+[P,"You need to find data items across the tenant that you have access to, including Delta tables and warehouses. What should you use?",["OneLake catalog","Capacity Metrics app","Deployment pipelines","Power Query diagnostics"],[0],"The OneLake catalog lists and filters the data items you can access.","fabric/governance/onelake-catalog-explore"],
+[P,"In a Dataflow Gen2 over a SQL source, what keeps the work on the source server?",["Query folding","Data profiling","Staging disabled on every query","Changing the column order"],[0],"With query folding, Power Query translates steps into a native source query.","power-query/query-folding-basics"],
+[S,"A semantic model must query Delta tables in OneLake with performance close to Import mode and without copying data into the model on each refresh. Which storage mode should you choose?",["Import","DirectQuery","Direct Lake","Dual"],[2],"Direct Lake loads columns from Delta files into memory on demand.","fabric/fundamentals/direct-lake-overview"],
+[S,"Sales has an active relationship to Date on OrderDate and an inactive one on ShipDate. Which measure returns sales by ship date?",["```CALCULATE([Sales],\n  USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]))```","```CALCULATE([Sales], ALL('Date'))```","```CALCULATE([Sales],\n  CROSSFILTER(Sales[OrderDate], 'Date'[Date], BOTH))```","```RELATED(Sales[ShipDate])```"],[0],"USERELATIONSHIP activates the inactive relationship for the duration of the calculation.","dax/userelationship-function-dax"],
+[S,"You need one set of time intelligence logic (YTD, prior year, growth) to apply to many measures without writing a copy for each. What should you create?",["A calculation group","A field parameter","A calculated table","A display folder"],[0],"Calculation items apply an expression to whichever measure is selected.","power-bi/transform-model/calculation-groups"],
+[S,"A large fact table takes too long to refresh in full. Only recent months change. What should you configure?",["Incremental refresh","Object-level security","A composite key","Auto date/time"],[0],"Incremental refresh partitions the table by date and refreshes only the recent partitions.","power-bi/connect-data/incremental-refresh-overview"],
+[S,"Which TWO actions usually reduce the memory size of an Import model? Choose two.",["Remove columns that no report or measure uses","Disable auto date/time","Replace measures with calculated columns","Store whole number IDs as text"],[0,1],"Unused columns take memory, and auto date/time adds a hidden date table for each date column. Calculated columns are stored in the model, and text compresses less well than numbers.","power-bi/guidance/import-modeling-data-reduction"],
+[M,"A semantic model has row-level security. A user holds the Contributor role in the workspace and is also a member of an RLS role. What data does the user see in reports?",["Only the rows the RLS role allows","All rows","No rows","Only rows the user created"],[1],"RLS restricts users with read access, such as Viewers. Admins, Members and Contributors have write permission, so RLS does not filter them.","fabric/security/service-admin-row-level-security"],
+[M,"A group of report viewers must not see the Salary column or know that it exists in a semantic model. What should you configure?",["Row-level security","Object-level security","A hidden column","A sensitivity label"],[1],"Object-level security secures tables and columns, including their names and metadata. It applies to Viewers, not to workspace Admins, Members or Contributors. Hiding a column is only cosmetic.","fabric/security/service-admin-object-level-security"],
+[M,"You need to classify a lakehouse as Confidential using the organisation's information protection policy. What should you apply?",["An endorsement","A sensitivity label","A workspace role","A deployment rule"],[1],"Sensitivity labels come from Microsoft Purview Information Protection and classify items.","fabric/governance/information-protection"],
+[P,"Which command removes data files that a Delta table no longer references and that are older than the retention period?",["OPTIMIZE","VACUUM","MERGE","REFRESH TABLE"],[1],"VACUUM deletes old unreferenced files, which also limits how far back time travel can go.","fabric/data-engineering/lakehouse-table-maintenance"],
+[P,"Which query returns customers whose total order amount exceeds 1000?",["```SELECT CustomerID FROM Orders\nWHERE SUM(Amount) > 1000\nGROUP BY CustomerID;```","```SELECT CustomerID FROM Orders\nGROUP BY CustomerID\nHAVING SUM(Amount) > 1000;```","```SELECT CustomerID FROM Orders\nWHERE Amount > 1000;```","```SELECT CustomerID FROM Orders\nORDER BY SUM(Amount) > 1000;```"],[1],"HAVING filters groups after aggregation. WHERE filters rows before it.","sql/t-sql/queries/select-having-transact-sql?view=fabric"],
+[P,"A daily load must update existing rows and insert new rows in a Delta table, matched on ProductID. Which Spark SQL statement fits?",["INSERT OVERWRITE","MERGE INTO","CREATE OR REPLACE VIEW","ALTER TABLE"],[1],"MERGE INTO performs the update and the insert in one operation.","azure/databricks/delta/merge"],
+[P,"In a T-SQL query, you need to return PreferredName when it has a value and FirstName otherwise. Which expression should you use?",["COALESCE(PreferredName, FirstName)","NULLIF(PreferredName, FirstName)","CONCAT(PreferredName, FirstName)","ISNULL(FirstName, PreferredName)"],[0],"COALESCE returns the first argument that is not NULL.","sql/t-sql/language-elements/coalesce-transact-sql?view=fabric"],
+[S,"Which measure returns margin percentage and returns blank when sales are zero?",["```[Margin] / [Sales]```","```DIVIDE([Margin], [Sales])```","```SUM([Margin]) / SUM([Sales])```","```IFERROR([Sales], [Margin])```"],[1],"DIVIDE returns BLANK when the denominator is zero, unless you supply another result.","dax/divide-function-dax"],
+[S,"A bank account can have several customers, and a customer can have several accounts. How should you model this in a star schema?",["A bridge table between the two dimensions","A single merged column of customer names","A calculated column on the fact table","A one-to-one relationship"],[0],"A bridge table holds one row per account and customer pair.","power-bi/guidance/relationships-many-to-many"],
+[S,"Report readers must choose whether a chart is broken down by Region, Product or Channel. What should you create?",["A calculation group","A field parameter","A drill-through page","A perspective"],[1],"A field parameter lets a slicer swap the fields or measures a visual uses.","power-bi/create-reports/power-bi-field-parameters"],
+[M,"Which workspace role is the least privileged one that can publish and edit content but cannot add or remove users?",["Viewer","Contributor","Member","Admin"],[1],"Contributors create and edit content. Members and Admins can also manage access.","fabric/fundamentals/roles-workspaces"],
+[M,"A workspace is connected to a Git repository. You changed a report in the workspace and want the change in the repository. What should you do?",["Commit from the Source control pane","Update from the repository","Deploy to the next pipeline stage","Refresh the semantic model"],[0],"Commit sends workspace changes to Git. Update brings Git changes into the workspace.","fabric/cicd/git-integration/git-get-started"],
+[M,"Which protocol endpoint lets external tools such as SQL Server Management Studio or Tabular Editor manage a semantic model?",["SQL analytics endpoint","OneLake file endpoint","Eventstream custom endpoint","XMLA endpoint"],[3],"The XMLA endpoint exposes semantic models to Analysis Services tools.","fabric/enterprise/powerbi/service-premium-connect-tools"],
+[M,"Users in a warehouse must see only the last four digits of a card number in query results. Which feature should you use?",["Dynamic data masking","Row-level security","Endorsement","Deployment rules"],[0],"Masking changes what query results show without changing the stored data.","fabric/data-warehouse/dynamic-data-masking"],
+[P,"Which T-SQL function assigns the same rank to tied rows and leaves no gaps in the ranking?",["RANK","ROW_NUMBER","NTILE","DENSE_RANK"],[3],"RANK leaves gaps after ties. ROW_NUMBER never ties.","sql/t-sql/functions/dense-rank-transact-sql?view=fabric"],
+[P,"You need each row to show the Amount of the same customer's previous order. Which function should you use?",["LEAD","FIRST_VALUE","LAG","COUNT"],[2],"LAG reads an earlier row in the window order. LEAD reads a later one.","sql/t-sql/functions/lag-transact-sql?view=fabric"],
+[P,"Which statement creates a new table from the result of a query in a Fabric warehouse?",["ALTER TABLE ... ADD","CREATE TABLE ... AS SELECT","CREATE STATISTICS","INSERT ... VALUES"],[1],"CTAS creates and loads the table in one statement.","sql/t-sql/statements/create-table-as-select-azure-sql-data-warehouse?view=fabric"],
+[P,"Which KQL operator returns the 5 rows with the highest Duration?",["take 5","where Duration > 5","top 5 by Duration desc","summarize max(Duration)"],[2],"top sorts and limits. take returns any 5 rows.","kusto/query/top-operator?view=microsoft-fabric"],
+[P,"A Spark notebook must append rows to an existing Delta table without replacing its data. Which write mode should you use?",["append","overwrite","ignore","errorifexists"],[0],"append adds rows to the existing table.","fabric/data-engineering/lakehouse-notebook-load-data"],
+[P,"You want to group and filter data from a lakehouse table without writing code. What should you use?",["KQL queryset","Spark job definition","XMLA endpoint","Visual query editor"],[3],"The visual query editor is a no-code query builder, available in a warehouse and in a lakehouse's SQL analytics endpoint.","fabric/data-warehouse/visual-query-editor"],
+[P,"Which layer of a medallion architecture holds data as it arrived from the source?",["Silver","Gold","Bronze","Semantic"],[2],"Bronze is raw, silver is cleaned and gold is ready for reporting.","fabric/onelake/onelake-medallion-lakehouse-architecture"],
+[P,"Which Fabric item lets you schedule and chain a copy activity, a notebook and a stored procedure?",["Semantic model","Pipeline","Report","Lakehouse SQL analytics endpoint"],[1],"Pipelines orchestrate activities and their dependencies.","fabric/data-factory/pipeline-overview"],
+[P,"You need to make KQL database data available in OneLake as Delta tables. What should you enable?",["OneLake availability","Incremental refresh","Query caching","Object-level security"],[0],"OneLake availability exposes eventhouse data to other Fabric engines.","fabric/real-time-intelligence/event-house-onelake-availability"],
+[S,"Which DAX function removes filters from a column or table inside CALCULATE?",["KEEPFILTERS","VALUES","SELECTEDVALUE","REMOVEFILTERS"],[3],"REMOVEFILTERS clears filters so the measure ignores them.","dax/removefilters-function-dax"],
+[S,"Which relationship design is the usual choice between a dimension and a fact table?",["One-to-many with single-direction filtering","Many-to-many with bidirectional filtering","One-to-one with bidirectional filtering","No relationship"],[0],"The dimension filters the fact. This is predictable and fast.","power-bi/guidance/star-schema"],
+[S,"A report page is slow. Which Power BI Desktop tool shows how long each visual and its DAX query take?",["Model view","Sensitivity labels","Data source settings","Performance analyzer"],[3],"Performance analyzer records query and render times per visual.","power-bi/create-reports/performance-analyzer"],
+[S,"A semantic model exceeds the default size limit and must grow further on a Fabric capacity. What should you enable?",["Auto date/time","Query caching","Large semantic model storage format","Personalise visuals"],[2],"The large storage format allows models beyond the default limit, up to the capacity's limit.","fabric/enterprise/powerbi/service-premium-large-models"],
+[P,"Case: Which item should hold the curated sales tables that analysts load using multi-table T-SQL transactions?",["Lakehouse SQL analytics endpoint","Warehouse","Dataflow Gen2","Eventstream"],[1],"A warehouse supports T-SQL writes and multi-table transactions.","fabric/data-warehouse/transactions",1],
+[S,"Case: Which storage mode meets the reporting performance and data freshness requirement?",["Import with one daily refresh","Direct Lake","A static calculated table","Import from exported Excel files"],[1],"Direct Lake reads the Delta tables without importing a full copy.","fabric/fundamentals/direct-lake-overview",1],
+[S,"Case: How should you restrict each store manager to their own store?",["One report per store","A slicer set to the manager's store","Dynamic RLS using USERPRINCIPALNAME() and a manager-to-store table","Object-level security on the Store table"],[2],"One dynamic role filters rows by the signed-in user. A slicer is not security.","fabric/security/service-admin-row-level-security",1],
+[M,"Case: Which TWO features meet the release requirements? Choose two.",["Git integration","Deployment pipelines","The Capacity Metrics app","Endorsement"],[0,1],"Git integration keeps version history. Deployment pipelines promote content through test to production.","fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",1]
+];
+const CASE=[
+["Overview","Amber Kettle is a fictional tea retailer with 40 stores. It is moving its reporting to Microsoft Fabric."],
+["Existing environment","Each store drops a daily CSV file of sales. Data engineers clean the files with PySpark. Analysts know T-SQL and not Python. All reports are built by hand in separate Excel files."],
+["Data requirements","Keep the raw files unchanged. Publish curated sales and product tables that analysts load with T-SQL, updating several tables in one transaction."],
+["Reporting requirements","Visuals must respond quickly over 200 million sales rows and show newly loaded data without a full import. Store managers read reports only and see only their own store."],
+["Release requirements","Keep a version history of items. Test every change before it reaches production."]
+];
+const caseHtml=()=>'<div class="card"><h3>Case study: Amber Kettle</h3>'+CASE.map(([t,b])=>"<details open><summary><b>"+t+"</b></summary><p>"+b+"</p></details>").join("")+"</div>";
+
+const LIMIT=100*60, L="ABCD";
+let i=0, ans, flags, left, tick, done;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=s=>esc(s).replace(/```([\s\S]*?)```/g,"<pre>$1</pre>");
+const isRight=n=>ans[n].length===Q[n][3].length && Q[n][3].every(x=>ans[n].includes(x));
+const btn=(text,fn,cls="",off=false)=>{const b=document.createElement("button");b.textContent=text;b.onclick=fn;b.className=cls;b.disabled=off;return b};
+const foot=(...els)=>$("footer").replaceChildren(...els);
+const gap=()=>Object.assign(document.createElement("span"),{className:"spacer"});
+
+function clock(){$("timer").textContent="Time remaining "+String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}
+
+function intro(){
+  clearInterval(tick);$("timer").textContent="";$("progress").textContent="";
+  $("main").innerHTML=`<div class="card"><h1>DP-600 practice test</h1><p>${Q.length} original practice questions, the last ${Q.filter(q=>q[6]).length} on a case study, ${LIMIT/60} minutes. You can flag questions, move back and forth and review before submitting. Answers and explanations appear only after you submit. The test submits itself when time runs out. Closing or reloading the page clears your answers.</p><p class="note">These are original practice questions, not real exam questions. This site is not affiliated with or endorsed by Microsoft. A score here does not predict an exam result.</p></div>`;
+  foot(gap(),btn("Start test",start,"primary"));
+}
+function start(){
+  ans=Q.map(()=>[]);flags=new Set();left=LIMIT;done=false;i=0;
+  const end=Date.now()+LIMIT*1000;
+  tick=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));clock();if(!left)submit()},500);
+  clock();show(0);
+}
+function options(n,review){
+  const [,, opts, key]=Q[n], type=key.length>1?"checkbox":"radio";
+  return opts.map((o,k)=>{
+    const picked=ans[n].includes(k);
+    let cls="", note="";
+    if(review){
+      if(picked&&!key.includes(k)){cls="wrong";note=" ✗ Your answer, incorrect"}
+      else if(key.includes(k)){cls="right";note=picked?" ✓ Your answer, correct":" ✓ Correct answer"}
+    }
+    return `<label class="opt ${cls}"><input type="${type}" name="q${n}" value="${k}" ${picked?"checked":""} ${review?"disabled":""}><div><b>${L[k]}.</b> ${fmt(o)}<span class="verdict ${cls==="wrong"?"no":"ok"}">${note}</span></div></label>`;
+  }).join("");
+}
+function show(n){
+  i=n;$("progress").textContent=`Question ${n+1} of ${Q.length}`;
+  $("main").innerHTML=(Q[n][6]?caseHtml():"")+`<div class="card"><div class="tag">${Q[n][0]}</div><p>${fmt(Q[n][1])}</p>${options(n,false)}</div>`;
+  $("main").onchange=()=>ans[i]=[...$("main").querySelectorAll("input:checked")].map(x=>+x.value);
+  const flag=btn(flags.has(n)?"Unflag":"Flag for review",()=>{flags.has(n)?flags.delete(n):flags.add(n);show(n)});
+  foot(flag,gap(),btn("Previous",()=>show(n-1),"",n===0),btn("Review all",overview),
+    n<Q.length-1?btn("Next",()=>show(n+1),"primary"):btn("Finish",overview,"primary"));
+  scrollTo(0,0);
+}
+function overview(){
+  $("progress").textContent="Review";
+  const open=ans.filter(a=>!a.length).length;
+  $("main").innerHTML=`<div class="card"><h2>Review your answers</h2><p>${open} unanswered, ${flags.size} flagged. Shaded means answered; an orange border means flagged.</p><div class="grid"></div></div>`;
+  Q.forEach((_,n)=>$("main").querySelector(".grid").append(btn(n+1,()=>show(n),(ans[n].length?"done ":"")+(flags.has(n)?"flag":""))));
+  foot(gap(),btn("Submit test",()=>{if(confirm(open?`${open} questions are unanswered. Submit anyway?`:"Submit your answers?"))submit()},"primary"));
+}
+function submit(){
+  if(done)return;done=true;clearInterval(tick);
+  const score=Q.filter((_,n)=>isRight(n)).length;
+  $("progress").textContent="Results";$("timer").textContent="";
+  const areas=[M,P,S].map(a=>{const ids=Q.map((q,n)=>n).filter(n=>Q[n][0]===a);return `<li>${a}: ${ids.filter(isRight).length}/${ids.length}</li>`}).join("");
+  const render=onlyWrong=>{
+    $("main").innerHTML=`<div class="card"><h2>${score} of ${Q.length} correct (${Math.round(score/Q.length*100)}%)</h2><ul>${areas}</ul></div>`+
+      Q.map((q,n)=>onlyWrong&&isRight(n)?"":(n===Q.findIndex(x=>x[6])?caseHtml():"")+`<div class="card"><div class="tag">Question ${n+1} · ${q[0]}</div><p class="verdict ${isRight(n)?"ok":"no"}">${isRight(n)?"Correct":ans[n].length?"Incorrect":"Not answered"}</p><p>${fmt(q[1])}</p>${options(n,true)}<p>${esc(q[4])}</p><p class="note"><a href="${DOCS+q[5]}" target="_blank" rel="noopener">Read more on Microsoft Learn</a></p></div>`).join("");
+    foot(btn(onlyWrong?"Show all":"Show missed only",()=>render(!onlyWrong)),gap(),btn("Retake",intro,"primary"));
+    scrollTo(0,0);
+  };
+  $("main").onchange=null;render(false);
+}
+intro();
+</script>
+</body>
+</html>
