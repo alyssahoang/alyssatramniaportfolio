@@ -19,7 +19,7 @@ if (typeof window !== "undefined") {
 }
 
 const DESCRIPTION =
-	"Free browser tools for Power BI work, starting with the Free Power BI Layout Generator: report background templates, a matching theme file and a ready-to-open .pbip project.";
+	"Free browser tools for Power BI and Microsoft Fabric: a report layout generator with a matching theme and .pbip project, and a DP-600 guide with a timed practice test.";
 
 export default function Tools() {
 	const [loaded, setLoaded] = useState(false);
@@ -84,9 +84,9 @@ export default function Tools() {
 								"delay-700"
 							)}`}
 						>
-							Free tools I made to skip the repetitive parts of dashboard work.
-							They run in your browser, and the images you add stay on your
-							computer.
+							Free tools I made to skip the repetitive parts of dashboard work
+							and to study for exams. They run in your browser, and what you
+							add stays on your computer.
 						</p>
 						<span
 							className={`text-xs uppercase tracking-[0.15em] text-gray-500 mt-8 ${reveal(
@@ -99,7 +99,13 @@ export default function Tools() {
 					</div>
 				</section>
 
-				<ToolList tools={TOOLS} />
+				<ToolList tools={TOOLS.filter((tool) => tool.topic === "Power BI")} />
+				<ToolList
+					tools={TOOLS.filter((tool) => tool.topic === "Microsoft Fabric")}
+					heading="Microsoft Fabric"
+					subheading="Learn what the DP-600 exam covers, then test yourself"
+					id="microsoft-fabric-tools"
+				/>
 
 				<CollaborationSection />
 				<Footer />
